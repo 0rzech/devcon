@@ -8,7 +8,9 @@ ARG GROUP_ID='1000'
 
 ARG USER_HOME="/home/${USER_NAME}"
 
-RUN <<EOF
+RUN --mount=type=tmpfs,target='/tmp' \
+    --mount=type=tmpfs,target='/var/tmp' \
+    --mount=type=tmpfs,target='/var/cache' <<EOF
   set -euo pipefail
 
   # Install packages
@@ -95,10 +97,10 @@ RUN <<EOF
   extensions_dir='/usr/lib/code-server/lib/vscode/extensions'
 
   version="$(curl --proto '=https' --silent --fail 'https://api.github.com/repos/lampepfl/atc/releases/latest' | jq --raw-output '.tag_name')"
-  curl --proto '=https' --fail --location --max-redirs 1 "https://github.com/lampepfl/atc/releases/download/${version}/atc-vscode-${version}.vsix" -o 'atc.vsix'
+  curl --proto '=https' --fail --location --max-redirs 1 "https://github.com/lampepfl/atc/releases/download/${version}/atc-vscode-${version}.vsix" -o '/tmp/atc.vsix'
 
   for extension in \
-    'atc.vsix' \
+    '/tmp/atc.vsix' \
     'google.arb-editor' \
     'llvm-vs-code-extensions.lldb-dap' \
     'llvm-vs-code-extensions.vscode-clangd' \
@@ -123,7 +125,7 @@ RUN <<EOF
     code-server --extensions-dir "${extensions_dir}" --install-extension "${extension}"
   done
 
-  rm 'atc.vsix'
+  rm '/tmp/atc.vsix'
 
   chmod --recursive u=rwX,go=rX "${extensions_dir}"
   chown "${USER_NAME}:${GROUP_NAME}" "$(fd 'pkief.material-icon-theme' "${extensions_dir}")dist/material-icons.json"
@@ -150,27 +152,27 @@ RUN <<EOF
 
   url="https://static.rust-lang.org/dist/rust-${version}-x86_64-unknown-linux-gnu.tar.xz"
   echo "Retrieving ${url}.asc"
-  curl --proto '=https' --fail "${url}.asc" --output 'rust.tar.xz.asc'
+  curl --proto '=https' --fail "${url}.asc" --output '/tmp/rust.tar.xz.asc'
   echo "Retrieving ${url}"
-  curl --proto '=https' --fail "${url}" --output 'rust.tar.xz'
-  gpg --batch --verify 'rust.tar.xz.asc' 'rust.tar.xz'
-  mkdir 'rust'
-  tar --extract --strip-components 1 --file 'rust.tar.xz' --directory 'rust'
-  rust/install.sh \
+  curl --proto '=https' --fail "${url}" --output '/tmp/rust.tar.xz'
+  gpg --batch --verify '/tmp/rust.tar.xz.asc' '/tmp/rust.tar.xz'
+  mkdir '/tmp/rust'
+  tar --extract --strip-components 1 --file '/tmp/rust.tar.xz' --directory '/tmp/rust'
+  /tmp/rust/install.sh \
     --components='rustc,rust-std-x86_64-unknown-linux-gnu,cargo,rustfmt-preview,clippy-preview' \
     --prefix='/opt/rust'
-  rm --recursive rust*
+  rm --recursive /tmp/rust*
 
   url="https://static.rust-lang.org/dist/rust-src-${version}.tar.xz"
   echo "Retrieving ${url}.asc"
-  curl --proto '=https' --fail "${url}.asc" --output 'rust-src.tar.xz.asc'
+  curl --proto '=https' --fail "${url}.asc" --output '/tmp/rust-src.tar.xz.asc'
   echo "Retrieving ${url}"
-  curl --proto '=https' --fail "${url}" --output 'rust-src.tar.xz'
-  gpg --batch --verify 'rust-src.tar.xz.asc' 'rust-src.tar.xz'
-  mkdir 'rust-src'
-  tar --extract --strip-components 1 --file 'rust-src.tar.xz' --directory 'rust-src'
-  rust-src/install.sh --prefix='/opt/rust'
-  rm --recursive rust*
+  curl --proto '=https' --fail "${url}" --output '/tmp/rust-src.tar.xz'
+  gpg --batch --verify '/tmp/rust-src.tar.xz.asc' '/tmp/rust-src.tar.xz'
+  mkdir '/tmp/rust-src'
+  tar --extract --strip-components 1 --file '/tmp/rust-src.tar.xz' --directory '/tmp/rust-src'
+  /tmp/rust-src/install.sh --prefix='/opt/rust'
+  rm --recursive /tmp/rust*
 
   rm --recursive "$GNUPGHOME"
   unset GNUPGHOME
@@ -192,7 +194,9 @@ ENV LANG=C.UTF-8 \
 
 WORKDIR "${HOME}"
 
-RUN <<EOF
+RUN --mount=type=tmpfs,target='/tmp' \
+    --mount=type=tmpfs,target='/var/tmp' \
+    --mount=type=tmpfs,target='/var/cache' <<EOF
   set -euo pipefail
 
   # Install Flutter
@@ -203,10 +207,9 @@ RUN <<EOF
   mkdir "${HOME}/.config/git"
 
   # Install ATC
-  curl --proto '=https' --fail --location --max-redirs 1 'https://raw.githubusercontent.com/lampepfl/atc/refs/heads/main/atc' -o atc
-  chmod +x atc
-  ./atc setup
-  rm atc
+  curl --proto '=https' --fail --location --max-redirs 1 'https://raw.githubusercontent.com/lampepfl/atc/refs/heads/main/atc' -o '/tmp/atc'
+  chmod +x '/tmp/atc'
+  /tmp/atc setup
   atc --prompt '' || true
 EOF
 
