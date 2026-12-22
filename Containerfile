@@ -14,6 +14,8 @@ RUN --mount=type=tmpfs,target='/tmp' \
   set -euo pipefail
 
   # Install packages
+  jdk_version=25
+  echo "%_netsharedpath /usr/lib/jvm/java-${jdk_version}-openjdk/generated_sources:/usr/lib/jvm/java-${jdk_version}-openjdk/full_sources" > '/etc/rpm/macros.custom'
 
   microdnf upgrade --assumeyes --setopt=install_weak_deps=0
   microdnf install --assumeyes --setopt=install_weak_deps=0 \
@@ -30,7 +32,8 @@ RUN --mount=type=tmpfs,target='/tmp' \
     glibc-all-langpacks \
     gnupg2 \
     gzip \
-    java-25-openjdk-headless \
+    java-${jdk_version}-openjdk-headless \
+    java-${jdk_version}-openjdk-src \
     jq \
     lld \
     lldb \
@@ -47,6 +50,7 @@ RUN --mount=type=tmpfs,target='/tmp' \
     xz \
     zip
   microdnf clean all
+  rm '/etc/rpm/macros.custom'
 
   # Disable root account
 
@@ -118,6 +122,7 @@ RUN --mount=type=tmpfs,target='/tmp' \
     'redhat.vscode-yaml' \
     'rust-lang.rust-analyzer' \
     'santoso-wijaya.helios-selene' \
+    'scalameta.metals' \
     'tombi-toml.tombi' \
     'vscode-icons-team.vscode-icons' \
     'vscodevim.vim'
