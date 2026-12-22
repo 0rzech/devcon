@@ -138,8 +138,8 @@ RUN <<EOF
 
   # Prepare tool directories
 
-  mkdir --parent '/opt/'{atc,coursier,flutter,rust}
-  chown --recursive "${USER_NAME}:${USER_NAME}" '/opt/'{atc,coursier,flutter}
+  mkdir --parent '/opt/'{atc,flutter,rust}
+  chown --recursive "${USER_NAME}:${USER_NAME}" '/opt/'{atc,flutter}
 
   # Install Rust toolchain
 
@@ -184,10 +184,8 @@ USER "${USER_NAME}"
 
 ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
-    PATH="${PATH}:/opt/flutter/bin:/opt/rust/bin:/opt/coursier/bin:/opt/atc/bin:${USER_HOME}/.cargo/bin:${USER_HOME}/.local/bin" \
+    PATH="${PATH}:/opt/flutter/bin:/opt/rust/bin:/opt/atc/bin:${USER_HOME}/.cargo/bin:${USER_HOME}/.local/bin" \
     HOME="${USER_HOME}" \
-    COURSIER_INSTALL_DIR='/opt/coursier/bin' \
-    COURSIER_CACHE_DIR='/opt/coursier/cache' \
     ATC_INSTALL_DIR='/opt/atc/bin' \
     ATC_CACHE_DIR='/opt/atc/jars' \
     ATC_CHECK_UPDATES=0
@@ -203,11 +201,6 @@ RUN <<EOF
   flutter precache
 
   mkdir "${HOME}/.config/git"
-
-  # Install Coursier
-  curl --proto '=https' --fail --location --max-redirs 2 'https://github.com/coursier/coursier/releases/latest/download/coursier.jar' -o 'coursier.jar'
-  java -jar 'coursier.jar' setup --yes
-  rm 'coursier.jar'
 
   # Install ATC
   curl --proto '=https' --fail --location --max-redirs 1 'https://raw.githubusercontent.com/lampepfl/atc/refs/heads/main/atc' -o atc
