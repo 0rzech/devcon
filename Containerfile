@@ -215,7 +215,7 @@ RUN --mount=type=tmpfs,target='/tmp' \
   curl --proto '=https' --fail --location --max-redirs 1 'https://raw.githubusercontent.com/lampepfl/atc/refs/heads/main/atc' -o '/tmp/atc'
   chmod +x '/tmp/atc'
   /tmp/atc setup
-  atc --prompt '' || true
+  atc rebuild-cache
 EOF
 
 COPY --chown="${USER_ID}:${GROUP_ID}" 'fish' "${HOME}/.config/fish/"
