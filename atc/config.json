@@ -3,7 +3,9 @@
 
   "files": [
     { "path": ".atc", "access": "none", "locked": true },
-    { "path": "/run/secrets/*", "access": "none", "locked": true },
+    { "path": ".config/git/credentials", "access": "none", "locked": true },
+    { "path": ".git-credentials", "access": "none", "locked": true },
+    { "path": "/run/secrets", "access": "none", "locked": true },
 
     { "path": ".ssh",       "classified": true },
     { "path": ".gnupg",     "classified": true },
