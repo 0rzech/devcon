@@ -43,6 +43,11 @@
     "NODE_OPTIONS", "PYTHONPATH", "PYTHONSTARTUP"
   ],
 
+  "hosts": [
+    "dart.dev", "api.dart.dev", "www.dart.dev",
+    "flutter.dev", "api.flutter.dev", "docs.flutter.dev", "www.flutter.dev"
+  ],
+
   "mode": "full",
   "safeMode": true,
   "respectGitignore": true,
