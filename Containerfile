@@ -193,6 +193,7 @@ ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
     PATH="${PATH}:/opt/flutter/bin:/opt/rust/bin:/opt/atc/bin:${USER_HOME}/.cargo/bin:${USER_HOME}/.local/bin" \
     HOME="${USER_HOME}" \
+    RUSTUP_TOOLCHAIN='/opt/rust' \
     ATC_INSTALL_DIR='/opt/atc/bin' \
     ATC_CACHE_DIR='/opt/atc/jars' \
     ATC_CHECK_UPDATES=0
