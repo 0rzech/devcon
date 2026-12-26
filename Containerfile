@@ -28,6 +28,8 @@ RUN --mount=type=tmpfs,target='/tmp' \
     fd-find \
     file \
     fish \
+    fontconfig-devel \
+    freetype-devel \
     git \
     glibc-all-langpacks \
     gnupg2 \
@@ -35,6 +37,7 @@ RUN --mount=type=tmpfs,target='/tmp' \
     java-${jdk_version}-openjdk-headless \
     java-${jdk_version}-openjdk-src \
     jq \
+    libglvnd-devel \
     lld \
     lldb \
     mesa-libGLU \
@@ -46,6 +49,7 @@ RUN --mount=type=tmpfs,target='/tmp' \
     tree \
     unzip \
     vim \
+    wayland-devel \
     which \
     xz \
     zip
